@@ -20,7 +20,7 @@ Each snake has 8 genes that control everything from aggression to survival insti
 
 ```bash
 pip install pygame numpy
-python snake_evolution.py
+python snake_ecosystem.py
 ```
 
 ## Controls
@@ -45,6 +45,6 @@ Dead snakes become food. The arena self-regulates. It's fun to leave on overnigh
 - 150x150 world grid with viewport camera system
 - Flood-fill pathfinding for trap detection
 - Real-time genetic statistics tracking
-- ~20% mutation rate with ±40% variance per gene
+- ~20% mutation rate per gene, each scaling it by ×0.66 to ×1.52 (ups and downs cancel out on average)
 
 It's a fun example of complex behaviors emerging from simple rules.
