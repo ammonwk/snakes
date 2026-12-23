@@ -1,4 +1,5 @@
 import pygame
+import math
 import random
 import sys
 import numpy as np
@@ -35,7 +36,7 @@ RIGHT = (1, 0)
 
 # Genetic algorithm settings
 MUTATION_RATE = 0.2
-MUTATION_AMOUNT = 0.4
+MUTATION_AMOUNT = 0.42
 
 
 class GeneTracker:
@@ -338,9 +339,9 @@ class SnakeAI:
         new_genes = {}
         for gene, value in parent_genes.items():
             if random.random() < MUTATION_RATE:
-                # Apply mutation
-                mutation_factor = 1 + random.uniform(-MUTATION_AMOUNT, MUTATION_AMOUNT)
-                new_genes[gene] = max(0.1, value * mutation_factor)  # Ensure no negative weights
+                # Symmetric in log space, so increases and decreases cancel out over generations
+                mutation_factor = math.exp(random.uniform(-MUTATION_AMOUNT, MUTATION_AMOUNT))
+                new_genes[gene] = value * mutation_factor
             else:
                 # Direct inheritance
                 new_genes[gene] = value
